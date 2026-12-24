@@ -52,8 +52,12 @@ reloads Hyprland and reports any error. Nothing else in the file changes.
 Prefer to do it yourself? Add this line to `~/.config/hypr/bindings.lua`:
 
 ```lua
-dofile(os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.erikrjohansson.extended-keybindings-viewer/bindings.lua")
+do local p = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.erikrjohansson.extended-keybindings-viewer/bindings.lua" local f = io.open(p) if f then f:close() dofile(p) end end
 ```
+
+It loads the file only while it exists, so removing the plugin can't break the
+rest of your config. If you added the older plain `dofile(…)` line by hand,
+replace it with this one.
 
 ## Update
 
@@ -90,8 +94,8 @@ again.
 
 ## Requirements
 
-Omarchy 4 (Quattro) with the Lua Hyprland config; tested on Omarchy 4.0.4 and
-4.5.0rc3 with Hyprland 0.56.2. Uses `bash`, GNU `awk`, `jq`, `hyprctl`, `xkbcli` and `lua`,
+Omarchy 4 (Quattro) with the Lua Hyprland config; last tested on Omarchy 4.6.2
+with Hyprland 0.57.2. Uses `bash`, GNU `awk`, `jq`, `hyprctl`, `xkbcli` and `lua`,
 all part of Omarchy. `python3` is optional (labels for non-Latin layouts).
 
 ## Notes

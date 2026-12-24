@@ -18,7 +18,12 @@ plugin_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 bindings_file="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/bindings.lua"
 lua_path=${plugin_dir//\\/\\\\}
 lua_path=${lua_path//\"/\\\"}
-setup_line="dofile(\"$lua_path/bindings.lua\")"
+# Loads bindings.lua only while it exists: removing the plugin (Omarchy's
+# menu just deletes its folder) must not break the rest of the config.
+setup_line="do local p = \"$lua_path/bindings.lua\" local f = io.open(p) if f then f:close() dofile(p) end end"
+# Versions before 0.5.1 wrote a plain dofile; that block is still recognised
+# so it can be removed.
+old_setup_line="dofile(\"$lua_path/bindings.lua\")"
 
 fail() {
   echo "$*" >&2
@@ -31,13 +36,16 @@ fail() {
 # script), nothing is sourced: sourcing the whole script would run its
 # interactive menu. Sourced at top level, because the script declares global
 # associative arrays that a `declare` inside a function would make local.
-menu_entry='if [[ $1 == "--print" || $1 == "-p" ]]; then'
+# The entry point is known in two spellings, the first since Omarchy 4.6.
 menu=$(command -v omarchy-menu-keybindings)
 menu_loaded=false
-if [[ -n $menu ]] && (( $(grep -cxF -- "$menu_entry" "$menu") == 1 )); then
-  source <(awk -v entry="$menu_entry" '$0 == entry { exit } { print }' "$menu")
-  declare -F output_binding_records >/dev/null && declare -F build_lua_bind_cache >/dev/null && menu_loaded=true
-fi
+for menu_entry in 'if [[ ${1:-} == "--print" || ${1:-} == "-p" ]]; then' 'if [[ $1 == "--print" || $1 == "-p" ]]; then'; do
+  if [[ -n $menu ]] && (( $(grep -cxF -- "$menu_entry" "$menu") == 1 )); then
+    source <(awk -v entry="$menu_entry" '$0 == entry { exit } { print }' "$menu")
+    declare -F output_binding_records >/dev/null && declare -F build_lua_bind_cache >/dev/null && menu_loaded=true
+    break
+  fi
+done
 
 records() {
   command -v hyprctl >/dev/null || fail "hyprctl is not installed"
@@ -241,7 +249,9 @@ block_end="-- <<< io.github.erikrjohansson.extended-keybindings-viewer"
 
 # The block as exact text. Compared with plain string matching (no awk or
 # regex escapes), so any plugin path matches itself.
-block_text="$block_begin"$'\n'"$setup_line"$'\n'"$block_end"$'\n'
+new_block_text="$block_begin"$'\n'"$setup_line"$'\n'"$block_end"$'\n'
+old_block_text="$block_begin"$'\n'"$old_setup_line"$'\n'"$block_end"$'\n'
+block_text=$new_block_text
 
 # The file's bytes, trailing newlines included; fails when it cannot be read.
 file_text() {
@@ -264,14 +274,19 @@ write_bindings() {
   return 1
 }
 
+# Whether the file holds Set up's block (or an older version's); sets
+# block_text to the exact text found.
 has_block() {
   [[ -f $bindings_file ]] || return 1
   local text
   text=$(file_text && printf x) || return 1
   text=${text%x}
-  [[ $text == "$block_text"* || $text == *$'\n'"$block_text"* ]] && return 0
-  # The block ending the file, its final newline taken off by an editor.
-  [[ $text == "${block_text%$'\n'}" || $text == *$'\n'"${block_text%$'\n'}" ]]
+  for block_text in "$new_block_text" "$old_block_text"; do
+    [[ $text == "$block_text"* || $text == *$'\n'"$block_text"* ]] && return 0
+    # The block ending the file, its final newline taken off by an editor.
+    [[ $text == "${block_text%$'\n'}" || $text == *$'\n'"${block_text%$'\n'}" ]] && return 0
+  done
+  return 1
 }
 
 # "true" when Hyprland has the overlay's submap binding loaded, else "false".

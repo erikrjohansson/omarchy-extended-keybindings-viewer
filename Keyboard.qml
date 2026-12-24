@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 // The keyboard, drawn by XKB key name (AE01, AC10, LFSH, …) in key units,
 // ANSI or ISO, labelled from the active layout. Modifier keys are identified
@@ -24,12 +25,12 @@ Item {
     property string hoverKey: ""
     property bool pointerArmed: true   // false while the pointer has not moved
     property string fontFamily: Style.font.family
-    property color accent: Color.accent
+    property color accent: Commons.Color.accent
     // Fill and edge of lit keys; their labels are `accent`, like the text of
     // a selected list row.
     property color highlight: accent
-    property color fg: Color.foreground
-    property color base: Color.background
+    property color fg: Commons.Color.foreground
+    property color base: Commons.Color.background
     // Smallest keycap label (px), so small screens stay readable.
     property int minLabel: 8
 

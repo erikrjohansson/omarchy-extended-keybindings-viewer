@@ -16,6 +16,9 @@ const L=M.parseLayout(fs.readFileSync(S+'/layout.txt','utf8'));
 const b=M.resolve(M.parse(fs.readFileSync(S+'/records.txt','utf8')),L,drawn,n=>n);
 const same=(x,y)=>x.join('+')===y.join('+');
 let fails=[], unlit=[];
+// Omarchy's own config binds physical keys (code:NN); none here means the
+// helper no longer recognises Omarchy's keybindings script.
+if (!Object.keys(L.codeBinds).length) fails.push('no physical-key bindings were read');
 for (const x of b) {
   const held=M.list(b,x.mods,'');
   if (!held.some(l=>l.bindings.includes(x))) fails.push('hold '+x.combo);

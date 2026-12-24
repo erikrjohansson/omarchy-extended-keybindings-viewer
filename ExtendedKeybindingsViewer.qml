@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 import "Model.js" as Model
 
@@ -229,15 +230,15 @@ Item {
     }
 
     // The theme's menu tokens, so the key map looks like Omarchy's own menus.
-    readonly property color fg: Color.menu.text
-    readonly property color accent: Color.menu.selectedText
-    readonly property color selectedFill: Color.menu.selectedBackground
-    readonly property color selectedBorder: Color.menu.selectedBorder
+    readonly property color fg: Commons.Color.menu.text
+    readonly property color accent: Commons.Color.menu.selectedText
+    readonly property color selectedFill: Commons.Color.menu.selectedBackground
+    readonly property color selectedBorder: Commons.Color.menu.selectedBorder
     // Fill and edge of lit keys and the focused search box: the theme's
     // accent, the colour of a selected menu row in every theme (as its text in
     // Omarchy's own themes, as its fill in themes with light selected text).
     // Key labels stay the selected text colour, like the row's text.
-    readonly property color highlight: Color.accent
+    readonly property color highlight: Commons.Color.accent
     readonly property string fontFamily: Style.font.menuFamily
     readonly property real radius: Math.min(Style.cornerRadius, Style.space(10))
     // One grid for the whole page: three list columns sized to the longest
@@ -1108,7 +1109,7 @@ Item {
         // Windowed, the desktop shows dimmed around the card, as with Omarchy's menus.
         Rectangle {
             anchors.fill: parent
-            color: root.fullscreen ? Color.menu.background : Color.menu.scrim
+            color: root.fullscreen ? Commons.Color.menu.background : Commons.Color.menu.scrim
         }
 
         // Clicks never close the key map (Esc and SUPER + K do); outside the
@@ -1129,9 +1130,9 @@ Item {
             width: root.fullscreen ? parent.width : root.contentWidth + 2 * inset
             height: root.fullscreen ? parent.height : root.cardHeight
             radius: root.fullscreen ? 0 : Style.cornerRadius
-            color: root.fullscreen ? "transparent" : Color.menu.background
+            color: root.fullscreen ? "transparent" : Commons.Color.menu.background
             borderSpec: root.fullscreen ? Border.none()
-                : Border.surfaceSpec("menu", "border", Color.menu.border, root.cardBorder)
+                : Border.surfaceSpec("menu", "border", Commons.Color.menu.border, root.cardBorder)
 
             // Fullscreen ↔ windowed, in the frame's top right corner.
             Rectangle {
@@ -1206,11 +1207,11 @@ Item {
                 width: settingsColumn.implicitWidth + 2 * padding
                 height: settingsColumn.implicitHeight + 2 * padding
                 readonly property real padding: Style.spacing.popupPadding
-                readonly property color fill: Color.menu.background
+                readonly property color fill: Commons.Color.menu.background
                 radius: root.radius
                 color: Qt.rgba(fill.r, fill.g, fill.b, 1)
                 border.width: Math.max(1, Style.space(2))
-                border.color: Color.menu.border
+                border.color: Commons.Color.menu.border
 
                 // Clicks and scrolls between the options do nothing, and keys
                 // under it are not pointed at.
@@ -1247,7 +1248,7 @@ Item {
                         value: root.settingValue(row)
                         cursorIndex: root.settingsRow === row ? root.settingsOption : -1
                         foreground: root.fg
-                        background: Color.menu.background
+                        background: Commons.Color.menu.background
                         accent: root.accent
                         fontFamily: root.fontFamily
                         onChanged: function(value) { root.chooseSetting(row, value) }
@@ -1293,9 +1294,9 @@ Item {
                 width: sizeTip.implicitWidth + Style.space(20)
                 height: sizeTip.implicitHeight + Style.space(10)
                 radius: root.radius
-                color: Color.tooltip.background
+                color: Commons.Color.tooltip.background
                 border.width: 1
-                border.color: Color.tooltip.border
+                border.color: Commons.Color.tooltip.border
 
                 Text {
                     id: sizeTip
@@ -1305,7 +1306,7 @@ Item {
                         : (root.fullscreen ? "Window" : "Fullscreen") + "   Ctrl+Shift+F"
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.body
-                    color: Color.tooltip.text
+                    color: Commons.Color.tooltip.text
                 }
             }
 
@@ -1434,7 +1435,7 @@ Item {
                     fg: root.fg
                     accent: root.accent
                     highlight: root.highlight
-                    base: Color.menu.background
+                    base: Commons.Color.menu.background
                     pointerArmed: root.pointerArmed
                     onKeyHovered: function(id) { root.hoverKey = id }
                     onKeyClicked: function(id) { root.selectKey(id) }
@@ -1557,7 +1558,7 @@ Item {
                         text: root.loadError
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.body
-                        color: Color.urgent
+                        color: Commons.Color.urgent
                     }
 
                     Item {
@@ -1652,7 +1653,7 @@ Item {
                         text: root.universalWarning
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.body
-                        color: Color.urgent
+                        color: Commons.Color.urgent
                     }
                 }
 
@@ -1712,8 +1713,8 @@ Item {
                     height: Style.space(28)
                     visible: flick.contentY > 1
                     gradient: Gradient {
-                        GradientStop { position: 0; color: Color.menu.background }
-                        GradientStop { position: 1; color: Util.alpha(Color.menu.background, 0) }
+                        GradientStop { position: 0; color: Commons.Color.menu.background }
+                        GradientStop { position: 1; color: Util.alpha(Commons.Color.menu.background, 0) }
                     }
                 }
 
@@ -1724,8 +1725,8 @@ Item {
                     height: Style.space(40)
                     visible: flick.contentY + flick.height < flick.contentHeight - 1
                     gradient: Gradient {
-                        GradientStop { position: 0; color: Util.alpha(Color.menu.background, 0) }
-                        GradientStop { position: 1; color: Color.menu.background }
+                        GradientStop { position: 0; color: Util.alpha(Commons.Color.menu.background, 0) }
+                        GradientStop { position: 1; color: Commons.Color.menu.background }
                     }
                 }
 
@@ -1746,9 +1747,9 @@ Item {
                         text: tipText.text
                     }
                     radius: root.radius
-                    color: Color.tooltip.background
+                    color: Commons.Color.tooltip.background
                     border.width: 1
-                    border.color: Color.tooltip.border
+                    border.color: Commons.Color.tooltip.border
 
                     Text {
                         id: tipText
@@ -1761,7 +1762,7 @@ Item {
                         text: root.tip ? root.tip.combo + "   " + root.tip.text : ""
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.body
-                        color: Color.tooltip.text
+                        color: Commons.Color.tooltip.text
                     }
                 }
 

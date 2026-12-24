@@ -10,6 +10,8 @@ Needs one manual step after installing to take over SUPER + K (see
 
 ![Extended Keybindings Viewer with a keyboard, a mouse and the list of keybindings](preview.png)
 
+![SUPER + K opens the viewer, holding SUPER and SHIFT filters the list, SUPER + RETURN shows Terminal, and a search finds the screenshot bindings](preview.gif)
+
 ## Use
 
 - **Hold any key or combination** to see its keybindings: a full shortcut
@@ -48,6 +50,7 @@ omarchy-shell shell toggle io.github.erikrjohansson.extended-keybindings-viewer
 Then click **Set up** in the overlay. It adds three marked lines to the end of
 `~/.config/hypr/bindings.lua` so SUPER + K opens Extended Keybindings Viewer,
 reloads Hyprland and reports any error. Nothing else in the file changes.
+While the plugin is disabled, SUPER + K opens Omarchy's own list.
 
 Prefer to do it yourself? Add this line to `~/.config/hypr/bindings.lua`:
 
@@ -68,6 +71,10 @@ omarchy plugin update io.github.erikrjohansson.extended-keybindings-viewer && om
 Omarchy shows the code changes first and asks before updating. The viewer
 stays loaded between openings, so the shell only runs the new version after a
 restart; reloading Hyprland picks up any change to the SUPER + K setup.
+
+Set up before 0.5.1? Those lines make Hyprland report an error if the plugin is
+removed without `unsetup`. To get the newer ones, run `unsetup` (the first half
+of the command below), open the viewer and click **Set up** again.
 
 ## Remove
 
@@ -112,3 +119,7 @@ all part of Omarchy. `python3` is optional (labels for non-Latin layouts).
   up, but light nothing.
 - Two physical-key bindings (`code:NN`) with the same modifiers and
   description cannot be told apart.
+
+## License
+
+MIT

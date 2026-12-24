@@ -24,9 +24,10 @@ end
 
 -- Closing is the submap's own SUPER + K, below. The shell answers "unknown"
 -- when the plugin is disabled or gone: Omarchy's own list opens then.
+-- (`test`, not `[`: Hyprland takes a command starting with [ for window rules.)
 hl.unbind("SUPER + K")
 o.bind("SUPER + K", "Keybindings",
-  "[ \"$(omarchy-shell shell summon " .. viewer_id .. " '{}')\" != unknown ] || omarchy menu keybindings")
+  "test \"$(omarchy-shell shell summon " .. viewer_id .. " '{}')\" != unknown || omarchy menu keybindings")
 
 -- While the key map is open no other binding fires (except ones marked
 -- universal): pressed combinations only show what they do. The submap is

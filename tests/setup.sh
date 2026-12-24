@@ -41,4 +41,10 @@ for tail in $'\n' "" $'\nafter = 1\n'; do
   check "old block is removed" "$("$helper" unsetup 2>&1)" not-setup
   check "old block leaves the rest" "$(all)" "$original${tail#$'\n'}x"
 done
+# Hyprland takes a command starting with [ for window rules and runs nothing.
+command=$(lua -e "
+  hl = setmetatable({}, { __index = function() return function() return {} end end })
+  o = { bind = function(keys, _, command) if keys == 'SUPER + K' then print(command) end end }
+  dofile('$plugin/bindings.lua')" 2>&1)
+check "SUPER + K runs a command" "$([[ $command == *"shell summon"* && $command != "["* ]] && echo yes)" yes
 echo "setup: PASS"

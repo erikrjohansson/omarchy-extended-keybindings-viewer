@@ -8,7 +8,7 @@ it is open.
 Needs one manual step after installing to take over SUPER + K (see
 [Set up](#set-up-super--k)).
 
-![Extended Keybindings Viewer while holding SUPER + SHIFT](preview.png)
+![Extended Keybindings Viewer with a keyboard, a mouse and the list of keybindings](preview.png)
 
 ## Use
 
